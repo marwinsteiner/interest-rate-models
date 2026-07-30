@@ -8,12 +8,17 @@ except ImportError:
     __version__ = version("interest-rate-models")
 
 from .base import CurveModel, ModelCategory, ShortRateModel
+from .factory import get_model
+from .short_rate import CIR, Vasicek
 from .termstructure import DiscountCurve
 
 __all__ = [
+    "CIR",
     "CurveModel",
     "DiscountCurve",
     "ModelCategory",
     "ShortRateModel",
+    "Vasicek",
     "__version__",
+    "get_model",
 ]
