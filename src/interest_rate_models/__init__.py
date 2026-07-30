@@ -9,13 +9,16 @@ except ImportError:
 
 from .base import CurveModel, ModelCategory, ShortRateModel
 from .factory import get_model
-from .short_rate import CIR, Vasicek
+from .short_rate import CIR, G2PP, HoLee, HullWhite, Vasicek
 from .termstructure import DiscountCurve
 
 __all__ = [
     "CIR",
     "CurveModel",
     "DiscountCurve",
+    "G2PP",
+    "HoLee",
+    "HullWhite",
     "ModelCategory",
     "ShortRateModel",
     "Vasicek",

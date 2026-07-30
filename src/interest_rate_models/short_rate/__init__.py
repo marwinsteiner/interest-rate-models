@@ -9,6 +9,9 @@ https://interest-rate-models.readthedocs.io/en/latest/models/index.html
 """
 
 from .cir import CIR
+from .g2pp import G2PP
+from .ho_lee import HoLee
+from .hull_white import HullWhite
 from .vasicek import Vasicek
 
-__all__ = ["CIR", "Vasicek"]
+__all__ = ["CIR", "G2PP", "HoLee", "HullWhite", "Vasicek"]

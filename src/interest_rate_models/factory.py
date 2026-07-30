@@ -8,12 +8,22 @@ https://interest-rate-models.readthedocs.io/en/latest/models/index.html
 from __future__ import annotations
 
 from .short_rate.cir import CIR
+from .short_rate.g2pp import G2PP
+from .short_rate.ho_lee import HoLee
+from .short_rate.hull_white import HullWhite
 from .short_rate.vasicek import Vasicek
 
 _MODELS: dict[str, type] = {
     "vasicek": Vasicek,
     "cir": CIR,
     "cox-ingersoll-ross": CIR,
+    "ho-lee": HoLee,
+    "holee": HoLee,
+    "hull-white": HullWhite,
+    "hullwhite": HullWhite,
+    "hw": HullWhite,
+    "g2++": G2PP,
+    "g2pp": G2PP,
 }
 
 

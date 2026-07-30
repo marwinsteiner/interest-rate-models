@@ -97,6 +97,150 @@ class ShortRateModel(ABC):
             raise ValueError("need T > t for a zero rate")
         return -float(np.log(self.bond_price(t, T, r))) / (T - t)
 
+    def caplet_price(
+        self, T_start: float, T_end: float, strike: float, notional: float = 1.0
+    ) -> float:
+        """Caplet on the simple forward rate over [T_start, T_end].
+
+        Uses the model-independent static replication of a caplet as a
+        European put on a zero-coupon bond, so it is available for every
+        model that implements ``bond_option``. The rate fixes at T_start
+        and the caplet pays at T_end.
+
+        Parameters
+        ----------
+        T_start : float
+            Rate fixing time in years, positive.
+        T_end : float
+            Payment time in years, T_end > T_start.
+        strike : float
+            Cap rate (simple compounding).
+        notional : float, optional
+            Contract notional, default 1.
+
+        Returns
+        -------
+        float
+            The caplet price.
+        """
+        bond_option = getattr(self, "bond_option", None)
+        if bond_option is None:
+            raise NotImplementedError(
+                f"{type(self).__name__} has no bond_option; caplet replication "
+                "is unavailable"
+            )
+        tau = float(T_end) - float(T_start)
+        if tau <= 0:
+            raise ValueError("need T_end > T_start")
+        scale = 1.0 + strike * tau
+        return notional * scale * bond_option(T_start, T_end, 1.0 / scale, kind="put")
+
+    def floorlet_price(
+        self, T_start: float, T_end: float, strike: float, notional: float = 1.0
+    ) -> float:
+        """Floorlet on the simple forward rate over [T_start, T_end].
+
+        The mirror image of :meth:`caplet_price`, replicated as a
+        European call on a zero-coupon bond.
+
+        Parameters
+        ----------
+        T_start : float
+            Rate fixing time in years, positive.
+        T_end : float
+            Payment time in years, T_end > T_start.
+        strike : float
+            Floor rate (simple compounding).
+        notional : float, optional
+            Contract notional, default 1.
+
+        Returns
+        -------
+        float
+            The floorlet price.
+        """
+        bond_option = getattr(self, "bond_option", None)
+        if bond_option is None:
+            raise NotImplementedError(
+                f"{type(self).__name__} has no bond_option; floorlet replication "
+                "is unavailable"
+            )
+        tau = float(T_end) - float(T_start)
+        if tau <= 0:
+            raise ValueError("need T_end > T_start")
+        scale = 1.0 + strike * tau
+        return notional * scale * bond_option(T_start, T_end, 1.0 / scale, kind="call")
+
+    def cap_price(
+        self, strike: float, maturity: float, tenor: float = 0.5, notional: float = 1.0
+    ) -> float:
+        """Interest rate cap as a sum of caplets on a regular schedule.
+
+        The first caplet fixes at ``tenor`` (the first period's rate is
+        already known and is excluded, per market convention) and the
+        last pays at ``maturity``.
+
+        Parameters
+        ----------
+        strike : float
+            Cap rate (simple compounding).
+        maturity : float
+            Final payment time in years; must be an integer multiple of
+            the tenor.
+        tenor : float, optional
+            Accrual period length in years, default 0.5.
+        notional : float, optional
+            Contract notional, default 1.
+
+        Returns
+        -------
+        float
+            The cap price.
+        """
+        n = round(maturity / tenor)
+        if n < 2 or abs(n * tenor - maturity) > 1e-9:
+            raise ValueError(
+                "maturity must be an integer multiple of tenor, at least 2 periods"
+            )
+        return sum(
+            self.caplet_price(i * tenor, (i + 1) * tenor, strike, notional)
+            for i in range(1, n)
+        )
+
+    def floor_price(
+        self, strike: float, maturity: float, tenor: float = 0.5, notional: float = 1.0
+    ) -> float:
+        """Interest rate floor as a sum of floorlets on a regular schedule.
+
+        Same schedule conventions as :meth:`cap_price`.
+
+        Parameters
+        ----------
+        strike : float
+            Floor rate (simple compounding).
+        maturity : float
+            Final payment time in years; must be an integer multiple of
+            the tenor.
+        tenor : float, optional
+            Accrual period length in years, default 0.5.
+        notional : float, optional
+            Contract notional, default 1.
+
+        Returns
+        -------
+        float
+            The floor price.
+        """
+        n = round(maturity / tenor)
+        if n < 2 or abs(n * tenor - maturity) > 1e-9:
+            raise ValueError(
+                "maturity must be an integer multiple of tenor, at least 2 periods"
+            )
+        return sum(
+            self.floorlet_price(i * tenor, (i + 1) * tenor, strike, notional)
+            for i in range(1, n)
+        )
+
     @abstractmethod
     def simulate(
         self,
