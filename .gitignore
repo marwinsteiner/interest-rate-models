@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.hypothesis/
+src/interest_rate_models/_version.py
+docs/_build/
+coverage.xml
+.coverage
+.venv/
+.idea/
