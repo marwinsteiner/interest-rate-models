@@ -1,0 +1,54 @@
+[project]
+name = "interest-rate-models"
+dynamic = ["version"]
+description = "Classic interest rate models in Python: Vasicek, CIR, Ho-Lee, Hull-White, G2++, HJM, and the LIBOR Market Model."
+authors = [{name = "Marwin Steiner"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
+
+[project.urls]
+Documentation = "https://interest-rate-models.readthedocs.io"
+Repository = "https://github.com/marwinsteiner/interest-rate-models"
+Issues = "https://github.com/marwinsteiner/interest-rate-models/issues"
+
+[dependency-groups]
+docs = [
+    "sphinx>=8.0",
+    "furo>=2024.8.6",
+    "myst-parser>=4.0",
+]
+dev = [
+    "hatch-vcs>=0.5.0",
+    "hypothesis>=6.100",
+    "pytest>=8.0",
+    "pytest-cov>=6.0.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-v --strict-markers --import-mode=importlib"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::FutureWarning"
+]
+
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.hatch.build.hooks.vcs]
+version-file = "src/interest_rate_models/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/interest_rate_models"]
