@@ -1,8 +1,9 @@
 # interest-rate-models
 
 [![CI/CD](https://github.com/marwinsteiner/interest-rate-models/actions/workflows/python-publish.yml/badge.svg)](https://github.com/marwinsteiner/interest-rate-models/actions/workflows/python-publish.yml)
+[![Downloads](https://static.pepy.tech/badge/interest-rate-models)](https://pepy.tech/project/interest-rate-models)
 [![PyPI](https://img.shields.io/pypi/v/interest-rate-models)](https://pypi.org/project/interest-rate-models/)
-[![Python](https://img.shields.io/pypi/pyversions/interest-rate-models)](https://pypi.org/project/interest-rate-models/)
+[![Python](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpypi.org%2Fpypi%2Finterest-rate-models%2Fjson&query=%24.info.requires_python&label=python)](https://pypi.org/project/interest-rate-models/)
 [![codecov](https://codecov.io/gh/marwinsteiner/interest-rate-models/branch/main/graph/badge.svg)](https://codecov.io/gh/marwinsteiner/interest-rate-models)
 [![Docs](https://readthedocs.org/projects/interest-rate-models/badge/?version=latest)](https://interest-rate-models.readthedocs.io)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
