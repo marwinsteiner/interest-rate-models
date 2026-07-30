@@ -11,3 +11,4 @@ coverage.xml
 .coverage
 .venv/
 .idea/
+.ipynb_checkpoints/

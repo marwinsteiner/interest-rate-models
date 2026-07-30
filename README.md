@@ -47,6 +47,10 @@ print(lmm.cap_price(strike=0.035))
 
 The factory accepts `"vasicek"`, `"cir"`, `"ho-lee"`, `"hull-white"`, `"g2++"`, `"hjm"`, and `"lmm"`. See the [documentation](https://interest-rate-models.readthedocs.io) for each model's dynamics, formulas, parameters, and configuration.
 
+## Examples
+
+The [examples/](examples/) directory has one executed notebook per model, all built on the same live Treasury curve (via `yfinance`) and following the same structure, so the figures are directly comparable across models.
+
 ## Contributing
 
 Contributions, bug reports, and feature requests are welcome. Open an issue or submit a PR on [GitHub](https://github.com/marwinsteiner/interest-rate-models).
