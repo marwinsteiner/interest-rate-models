@@ -19,6 +19,10 @@ pip install interest-rate-models
 
 Requires Python >= 3.13.
 
+## Examples
+
+The repository's [examples directory](https://github.com/marwinsteiner/interest-rate-models/tree/main/examples) contains one executed Jupyter notebook per model, all built on the same live Treasury curve (via `yfinance`) with a shared structure — curve fit, simulated paths, terminal distribution, pricing — so the models' figures are directly comparable.
+
 ```{toctree}
 :maxdepth: 2
 :caption: Contents
