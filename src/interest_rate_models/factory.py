@@ -7,6 +7,8 @@ https://interest-rate-models.readthedocs.io/en/latest/models/index.html
 
 from __future__ import annotations
 
+from .full_curve.hjm import HJM
+from .full_curve.lmm import LiborMarketModel
 from .short_rate.cir import CIR
 from .short_rate.g2pp import G2PP
 from .short_rate.ho_lee import HoLee
@@ -24,6 +26,11 @@ _MODELS: dict[str, type] = {
     "hw": HullWhite,
     "g2++": G2PP,
     "g2pp": G2PP,
+    "hjm": HJM,
+    "heath-jarrow-morton": HJM,
+    "lmm": LiborMarketModel,
+    "libor-market-model": LiborMarketModel,
+    "bgm": LiborMarketModel,
 }
 
 

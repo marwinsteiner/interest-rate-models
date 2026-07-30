@@ -9,6 +9,7 @@ except ImportError:
 
 from .base import CurveModel, ModelCategory, ShortRateModel
 from .factory import get_model
+from .full_curve import HJM, LiborMarketModel
 from .short_rate import CIR, G2PP, HoLee, HullWhite, Vasicek
 from .termstructure import DiscountCurve
 
@@ -17,8 +18,10 @@ __all__ = [
     "CurveModel",
     "DiscountCurve",
     "G2PP",
+    "HJM",
     "HoLee",
     "HullWhite",
+    "LiborMarketModel",
     "ModelCategory",
     "ShortRateModel",
     "Vasicek",
